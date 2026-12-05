@@ -1,0 +1,35 @@
+# Build output
+build/
+build-*/
+out/
+cmake-build-*/
+
+# Compiled objects and binaries
+*.obj
+*.o
+*.lib
+*.exp
+*.ilk
+*.pdb
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Model weights (never commit these)
+*.gguf
+*.safetensors
+*.bin
+models/
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
