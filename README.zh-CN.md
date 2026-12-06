@@ -1,4 +1,6 @@
 # llama.cpp — 为 Pascal (sm_61) 解锁 CUDA Graphs
+**不想自己编译？** 直接下载 [Windows x64 预编译包 v1.0.0-sm61](https://github.com/chen114514-h/llama.cpp-pascal-cuda-graphs/releases/latest)，基于 CUDA 12.6，无需编译环境。
+
 
 > 让 GTX 1080 / 1070 / 1060 也能用上 CUDA Graphs。上游 `llama.cpp` 只在算力 ≥ 7.0（Volta 及更新）的显卡上启用该特性，本分支把这个门槛下调到 DP4A（6.1）。
 
