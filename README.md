@@ -1,4 +1,6 @@
 # llama.cpp — CUDA Graphs for Pascal (sm_61)
+**No build tools? Download the prebuilt Windows x64 binary:** [Releases v1.0.0-sm61](https://github.com/chen114514-h/llama.cpp-pascal-cuda-graphs/releases/latest)
+
 
 > **Maintained by CYL** — high school student, tinkering with CUDA and local LLMs.
 
