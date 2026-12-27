@@ -8,7 +8,7 @@
 
 - 补丁规模：**1 个文件、1 行代码**
 - 上游 PR 作者报告：MoE 生成 **41.2 → 57.6 tok/s（+39.8%）**
-- 本机实测：Qwen4-35B-A3B UD-IQ4_XS **22.4–33.4 tok/s**；Qwen3.5-9B 开关对照 **+5%**
+- 本机实测：Qwen4-35B-A3B UD-IQ4_XS **22.4–33.4 tok/s**；Qwen3.6-35B-A3B UD-IQ4_XS **22.1–28.2 tok/s**；Qwen3.5-9B 开关对照 **+5%**
 - 许可证：MIT（与 llama.cpp 一致）
 
 ---
@@ -74,14 +74,29 @@ PR 作者报告（GTX 1080，CUDA 12.4）：
 
 本分支在 Windows 上的实测（GTX 1080 8GB + Ryzen 7500F + 32GB DDR5）：
 
-| 模型 | 量化 | 配置 / 测试 | 结果 |
-|---|---|---|---|
-| **Qwen4-35B-A3B** | **UD-IQ4_XS** | 128K ctx、q8_0 KV、`n-cpu-moe=38`、MTP 2、真实 Agent 会话 | **33.4 tok/s**（1,234 token 输出）；**22.4 tok/s**（19,253 token 长输出） |
-| Qwen4-35B-A3B | UD-IQ4_XS | 64K ctx、q4_0 KV、`n-cpu-moe=38`、MTP 2、128 token 测试 | **25.4 tok/s**（3 次中位数） |
-| Qwen3.6-35B-A3B | Q3_K_M | 新版 CPU 卸载路径 | 0.3 → 5.5 tok/s（主要来自新版 `llama.cpp` 的 CPU 卸载路径修复，CUDA Graphs 本身约 +3.5%） |
-| Qwen3.5-9B | Q4_K_M | CUDA Graphs 开 / 关 | 31.2 tok/s / 29.7 tok/s（**+5%**） |
+### Qwen3.6-35B-A3B
 
-> Qwen4 两行是开启 CUDA Graphs 时的绝对吞吐，尚未做 Qwen4 开关对照；测试使用的是同一补丁的较新构建（llama.cpp 1.2.0-dev，2026-12-20），`v1.0.0-sm61` 预编译包基于 2026 年 11 月快照，不包含这次 Qwen4 测试所用的更新。收益因模型、量化档位和卸载参数而异。MoE 模型的 decode 阶段收益最明显，因为该阶段由大量小算子构成，CUDA Graphs 减少的调度开销占比最高。
+| 量化 | 配置 / 测试 | 结果 |
+|---|---|---|
+| UD-IQ4_XS | 16K ctx、q4_0 KV、`n-cpu-moe=30`、`load-mode=none`、不开 MTP | **24.3 tok/s**（959 token 输入）；**22.1 tok/s**（9,757 token 输入） |
+| UD-IQ4_XS-MTP | 24K ctx、q4_0 KV、`n-cpu-moe=32`、`load-mode=none`、`draft-mtp` | **28.2 tok/s**（MTP 草稿命中率 66.7%） |
+| UD-IQ4_XS-MTP | 24K ctx、q4_0 KV、`n-cpu-moe=36`、`load-mode=none`、`draft-mtp`、挂视觉编码器 | **28.1 tok/s**（约 23.7K token 满上下文，显存 7,407 MiB） |
+| Q3_K_M | 新版 CPU 卸载路径 | 0.3 → 5.5 tok/s（主要来自新版 `llama.cpp` 的 CPU 卸载路径修复，CUDA Graphs 本身约 +3.5%） |
+
+### Qwen4-35B-A3B（UD-IQ4_XS）
+
+| 配置 / 测试 | 结果 |
+|---|---|
+| 128K ctx、q8_0 KV、`n-cpu-moe=38`、MTP 2、真实 Agent 会话 | **33.4 tok/s**（1,234 token 输出）；**22.4 tok/s**（19,253 token 长输出） |
+| 64K ctx、q4_0 KV、`n-cpu-moe=38`、MTP 2、128 token 测试 | **25.4 tok/s**（3 次中位数） |
+
+### Qwen3.5-9B（Q4_K_M）
+
+| 配置 / 测试 | 结果 |
+|---|---|
+| CUDA Graphs 开 / 关 | 31.2 tok/s / 29.7 tok/s（**+5%**） |
+
+> Qwen3.6 IQ4_XS 和 Qwen4 几行是开启 CUDA Graphs 时的绝对吞吐，尚未做这两款的开关对照。Qwen3.6 IQ4_XS 必须使用 `load-mode=none`：默认 `mmap` 下 decode 会掉到约 5.5 tok/s。Qwen4 测试使用的是同一补丁的较新构建（llama.cpp 1.2.0-dev，2026-12-20），`v1.0.0-sm61` 预编译包基于 2026 年 11 月快照，不包含这次 Qwen4 测试所用的更新。收益因模型、量化档位和卸载参数而异。MoE 模型的 decode 阶段收益最明显，因为该阶段由大量小算子构成，CUDA Graphs 减少的调度开销占比最高。
 
 ## 6. 运行时开关
 
