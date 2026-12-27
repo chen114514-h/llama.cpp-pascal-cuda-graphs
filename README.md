@@ -44,6 +44,8 @@ Measured with a Windows build of this fork (GTX 1080 8 GB + Ryzen 7500F + 32 GB 
 | UD-IQ4_XS-MTP | 24K ctx, q4_0 KV, `n-cpu-moe=36`, `load-mode=none`, `draft-mtp`, vision encoder attached | **28.1 tok/s** at ~23.7K-token context (7,407 MiB VRAM) |
 | Q3_K_M | newer llama.cpp CPU-offload path | 0.3 → 5.5 tok/s (CUDA Graphs itself ~+3.5%) |
 
+> Build: measured on the 2026-11-22 build (llama.cpp 1.0.0-dev), matching `v1.0.0-sm61`.
+
 ### Qwen4-35B-A3B (UD-IQ4_XS)
 
 | Configuration | Decode |
@@ -51,13 +53,17 @@ Measured with a Windows build of this fork (GTX 1080 8 GB + Ryzen 7500F + 32 GB 
 | 128K ctx, q8_0 KV, `n-cpu-moe=38`, MTP 2, real agent session | **33.4 tok/s** (1,234-token output); **22.4 tok/s** (19,253-token output) |
 | 64K ctx, q4_0 KV, `n-cpu-moe=38`, MTP 2, 128-token bench | **25.4 tok/s** (median of 3 runs) |
 
+> Build: measured on the 2026-12-20 build (llama.cpp 1.2.0-dev), shipped in `v1.1.0-sm61`.
+
 ### Qwen3.5-9B (Q4_K_M)
 
 | Configuration | Decode |
 |---|---|
 | CUDA Graphs ON vs OFF | 31.2 vs 29.7 tok/s (**+5%**) |
 
-> Qwen3.6 IQ4_XS and Qwen4 rows report absolute throughput with CUDA Graphs enabled; ON/OFF A/B comparisons were not run for those models. Qwen3.6 IQ4_XS requires `load-mode=none` — with the default `mmap`, decode dropped to ~5.5 tok/s. The Qwen4 rows were measured with a newer build of the same patch (llama.cpp 1.2.0-dev, 2026-12-20), which is shipped in `v1.1.0-sm61`; the older `v1.0.0-sm61` package is based on the November 2026 snapshot and does not include that update. Results vary with model, quantization, and offload settings. The largest win is on MoE decode.
+> Build: measured on the 2026-11-22 build (llama.cpp 1.0.0-dev), matching `v1.0.0-sm61`.
+
+> Qwen3.6 IQ4_XS and Qwen4 rows report absolute throughput with CUDA Graphs enabled; ON/OFF A/B comparisons were not run for those models. Qwen3.6 IQ4_XS requires `load-mode=none` — with the default `mmap`, decode dropped to ~5.5 tok/s. Results vary with model, quantization, and offload settings. The largest win is on MoE decode.
 
 ## Runtime switch
 
