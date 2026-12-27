@@ -1,5 +1,5 @@
 # llama.cpp — CUDA Graphs for Pascal (sm_61)
-**No build tools? Download the prebuilt Windows x64 binary:** [Releases v1.0.0-sm61](https://github.com/chen114514-h/llama.cpp-pascal-cuda-graphs/releases/latest)
+**No build tools? Download the prebuilt Windows x64 binary:** [Releases v1.1.0-sm61](https://github.com/chen114514-h/llama.cpp-pascal-cuda-graphs/releases/latest)
 
 
 > **Maintained by CYL** — high school student, tinkering with CUDA and local LLMs.
@@ -57,7 +57,7 @@ Measured with a Windows build of this fork (GTX 1080 8 GB + Ryzen 7500F + 32 GB 
 |---|---|
 | CUDA Graphs ON vs OFF | 31.2 vs 29.7 tok/s (**+5%**) |
 
-> Qwen3.6 IQ4_XS and Qwen4 rows report absolute throughput with CUDA Graphs enabled; ON/OFF A/B comparisons were not run for those models. Qwen3.6 IQ4_XS requires `load-mode=none` — with the default `mmap`, decode dropped to ~5.5 tok/s. The Qwen4 rows were measured with a newer build of the same patch (llama.cpp 1.2.0-dev, 2026-12-20); the `v1.0.0-sm61` prebuilt package is based on the November 2026 snapshot and does not include that update. Results vary with model, quantization, and offload settings. The largest win is on MoE decode.
+> Qwen3.6 IQ4_XS and Qwen4 rows report absolute throughput with CUDA Graphs enabled; ON/OFF A/B comparisons were not run for those models. Qwen3.6 IQ4_XS requires `load-mode=none` — with the default `mmap`, decode dropped to ~5.5 tok/s. The Qwen4 rows were measured with a newer build of the same patch (llama.cpp 1.2.0-dev, 2026-12-20), which is shipped in `v1.1.0-sm61`; the older `v1.0.0-sm61` package is based on the November 2026 snapshot and does not include that update. Results vary with model, quantization, and offload settings. The largest win is on MoE decode.
 
 ## Runtime switch
 

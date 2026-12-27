@@ -1,5 +1,5 @@
 # llama.cpp — 为 Pascal (sm_61) 解锁 CUDA Graphs
-**不想自己编译？** 直接下载 [Windows x64 预编译包 v1.0.0-sm61](https://github.com/chen114514-h/llama.cpp-pascal-cuda-graphs/releases/latest)，基于 CUDA 12.6，无需编译环境。
+**不想自己编译？** 直接下载 [Windows x64 预编译包 v1.1.0-sm61](https://github.com/chen114514-h/llama.cpp-pascal-cuda-graphs/releases/latest)，基于 CUDA 12.6，无需编译环境。
 
 
 > 让 GTX 1080 / 1070 / 1060 也能用上 CUDA Graphs。上游 `llama.cpp` 只在算力 ≥ 7.0（Volta 及更新）的显卡上启用该特性，本分支把这个门槛下调到 DP4A（6.1）。
@@ -96,7 +96,7 @@ PR 作者报告（GTX 1080，CUDA 12.4）：
 |---|---|
 | CUDA Graphs 开 / 关 | 31.2 tok/s / 29.7 tok/s（**+5%**） |
 
-> Qwen3.6 IQ4_XS 和 Qwen4 几行是开启 CUDA Graphs 时的绝对吞吐，尚未做这两款的开关对照。Qwen3.6 IQ4_XS 必须使用 `load-mode=none`：默认 `mmap` 下 decode 会掉到约 5.5 tok/s。Qwen4 测试使用的是同一补丁的较新构建（llama.cpp 1.2.0-dev，2026-12-20），`v1.0.0-sm61` 预编译包基于 2026 年 11 月快照，不包含这次 Qwen4 测试所用的更新。收益因模型、量化档位和卸载参数而异。MoE 模型的 decode 阶段收益最明显，因为该阶段由大量小算子构成，CUDA Graphs 减少的调度开销占比最高。
+> Qwen3.6 IQ4_XS 和 Qwen4 几行是开启 CUDA Graphs 时的绝对吞吐，尚未做这两款的开关对照。Qwen3.6 IQ4_XS 必须使用 `load-mode=none`：默认 `mmap` 下 decode 会掉到约 5.5 tok/s。Qwen4 测试使用的是同一补丁的较新构建（llama.cpp 1.2.0-dev，2026-12-20），已打包为 `v1.1.0-sm61`；旧的 `v1.0.0-sm61` 预编译包基于 2026 年 11 月快照，不包含这次 Qwen4 测试所用的更新。收益因模型、量化档位和卸载参数而异。MoE 模型的 decode 阶段收益最明显，因为该阶段由大量小算子构成，CUDA Graphs 减少的调度开销占比最高。
 
 ## 6. 运行时开关
 
